@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>LinkedIn Finder powered by Gritta AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">Local research utility</p>
+          <h1>LinkedIn Finder <small>powered by Gritta AI</small></h1>
+        </div>
+        <div class="header-license">
+          <div class="privacy-chip" id="license-badge"><span></span><b>Checking license…</b></div>
+          <button class="header-link" id="deactivate-license-button" type="button" hidden>Remove license</button>
+        </div>
+      </header>
+
+      <section class="license-card" id="license-card" aria-labelledby="license-title" hidden>
+        <div class="license-copy">
+          <p class="step-label">License authorization</p>
+          <h2 id="license-title">Unlock LinkedIn Finder powered by Gritta AI</h2>
+          <p>Enter the 64-character hashed license key supplied with your Gritta AI license. One license activates one installation.</p>
+        </div>
+        <form class="license-form" id="license-form">
+          <label for="license-key">Hashed license key</label>
+          <input id="license-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your 64-character key" />
+          <button class="primary-button" id="activate-license-button" type="submit"><span>Activate license</span></button>
+          <p id="license-message" role="status"></p>
+        </form>
+      </section>
+
+      <div class="licensed-content is-locked" id="licensed-content">
+      <section class="workspace" aria-labelledby="input-title">
+        <div class="intro-copy">
+          <p class="step-label">01 — Add clinics</p>
+          <h2 id="input-title">Who are you looking for?</h2>
+          <p>Enter one clinic per line, or paste a public Google Sheets link. We’ll search for public owner, founder, and CEO profile links—without paid APIs.</p>
+        </div>
+
+        <div class="input-panel">
+          <label for="clinic-input">Clinic names or Google Sheets link</label>
+          <textarea id="clinic-input" spellcheck="false" placeholder="Bright Dental Studio&#10;Harbor Health Clinic&#10;Northstar Dermatology"></textarea>
+          <div class="input-footer">
+            <span id="clinic-count">0 clinics ready</span>
+            <button class="text-button" id="upload-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg>
+              Import .txt
+            </button>
+          </div>
+        </div>
+
+        <fieldset class="poc-panel">
+          <legend>Points of contact</legend>
+          <div class="poc-toolbar">
+            <div>
+              <strong id="poc-count">4 POCs selected</strong>
+              <span>Each selected role runs one focused search.</span>
+            </div>
+            <div>
+              <button class="text-button" id="select-all-pocs" type="button">Select all</button>
+              <button class="text-button" id="clear-pocs" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="poc-groups" id="poc-groups"></div>
+        </fieldset>
+
+        <div class="action-row">
+          <button class="primary-button" id="start-button" type="button">
+            <span>Start searching</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+          <p class="delay-note">If the search provider asks for verification, a safe browser window will open. Complete it once and the search resumes automatically.</p>
+        </div>
+      </section>
+
+      <section class="progress-card" id="progress-card" aria-live="polite">
+        <div class="progress-copy">
+          <p class="step-label">02 — Search & export</p>
+          <h2 id="progress-title">Ready when you are</h2>
+          <p id="progress-message">Your results will appear here as the search runs.</p>
+        </div>
+        <div class="metric">
+          <strong id="results-count">0</strong>
+          <span>profile links found</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+        <button class="secondary-button" id="open-button" type="button" disabled>Open Excel file</button>
+      </section>
+
+      <details class="advanced-debug" id="advanced-debug">
+        <summary>
+          <span>
+            <b>Advanced debugging</b>
+            <small>Inspect, download, or remove captured search-response HTML</small>
+          </span>
+          <span class="summary-action">Show tools</span>
+        </summary>
+        <section class="html-inspector" aria-labelledby="inspector-title">
+          <div class="inspector-heading">
+            <div>
+              <p class="step-label">Received source</p>
+              <h2 id="inspector-title">HTML Inspector</h2>
+              <p>Review the exact HTML returned by the search provider. Source is displayed as text and never executed.</p>
+            </div>
+            <div class="debug-heading-actions">
+              <button class="outline-button" id="debug-folder-button" type="button">Open folder</button>
+              <button class="outline-button danger" id="delete-html-button" type="button">Delete all captures</button>
+            </div>
+          </div>
+          <div class="inspector-controls">
+            <label for="debug-file-select">Captured HTML file</label>
+            <select id="debug-file-select">
+              <option value="">No captures yet</option>
+            </select>
+            <button class="outline-button dark" id="preview-html-button" type="button" disabled>Preview</button>
+            <button class="outline-button" id="download-html-button" type="button" disabled>Download</button>
+            <button class="text-button" id="refresh-html-button" type="button">Refresh</button>
+          </div>
+          <p class="capture-meta" id="capture-meta">Run a search to create HTML captures.</p>
+          <pre class="html-preview" id="html-preview" tabindex="0">HTML source will appear here.</pre>
+        </section>
+      </details>
+      </div>
+
+      <footer>Results are sourced from publicly available search pages. Please use public profile information responsibly.</footer>
+    </main>
+    <div class="toast" id="toast" role="alert"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

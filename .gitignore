@@ -1,0 +1,7 @@
+node_modules/
+output/
+output/*.xlsx
+output/*.log
+.DS_Store
+npm-debug.log*
+release/
